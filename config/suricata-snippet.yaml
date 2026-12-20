@@ -1,0 +1,30 @@
+# Minimal pieces to merge into /etc/suricata/suricata.yaml
+# (do not replace the whole file; edit the matching sections)
+
+vars:
+  address-groups:
+    HOME_NET: "[192.168.0.0/16,10.0.0.0/8,172.16.0.0/12]"   # <- set to YOUR network
+    EXTERNAL_NET: "!$HOME_NET"
+
+default-rule-path: /etc/suricata/rules
+rule-files:
+  - suricata.rules        # the community ruleset (suricata-update)
+  - local.rules           # our rules from rules/local.rules
+
+# Live capture: change "eth0" to the interface that sees your traffic
+af-packet:
+  - interface: eth0
+
+# Machine-readable alerts that monitor.py and dashboard.py read
+outputs:
+  - eve-log:
+      enabled: yes
+      filetype: regular
+      filename: eve.json
+      types:
+        - alert:
+            payload: no
+            http-body: no
+        - http
+        - dns
+        - flow

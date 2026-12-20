@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+dashboard.html
+live_eve.json
+.venv/
